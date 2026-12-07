@@ -20,5 +20,9 @@ RUN go build
 # This container exposes port 8080 to the outside world
 EXPOSE 8000
 
+# Run as a non-root user (numeric UID so Kubernetes runAsNonRoot can verify it)
+RUN adduser -D -u 10001 app
+USER 10001
+
 # Run the binary program produced by `go install`
 CMD ["./go-otv"]
